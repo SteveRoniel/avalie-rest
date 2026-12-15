@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta name="theme-color" content="#f5f6f1">
+	<title>Avalie sua experiência</title>
+	<link rel="stylesheet" href="/styles.css">
+	<script src="/app.js" defer></script>
+</head>
+<body class="public-page" data-journey-step="1">
+	<main class="journey-shell">
+		<header class="journey-header">
+			<a href="/" class="public-brand" aria-label="Avalie">
+				<span class="brand-mark" aria-hidden="true">a.</span>
+				<span>AVALIAÇÃO DO CLIENTE</span>
+			</a>
+			<span class="journey-time">MENOS DE 1 MINUTO</span>
+		</header>
+
+		<nav class="journey-progress" aria-label="Etapas da avaliação">
+			<div class="progress-track"><span id="progress-fill"></span></div>
+			<div class="progress-step is-current" data-progress-step="1"><span class="step-number">1</span><span class="step-name">Nota geral</span></div>
+			<div class="progress-step" data-progress-step="2"><span class="step-number">2</span><span class="step-name">Experiência</span></div>
+			<div class="progress-step" data-progress-step="3"><span class="step-number">3</span><span class="step-name">Comentário</span></div>
+			<div class="progress-step" data-progress-step="4"><span class="step-number">4</span><span class="step-name">Gorjeta</span></div>
+		</nav>
+
+		<form id="review-form" class="journey-card">
+			<section class="journey-step" data-step="1">
+				<p class="eyebrow">ETAPA 1 DE 3</p>
+				<h1 tabindex="-1">Como foi sua experiência?</h1>
+				<p class="step-description">Toque em uma estrela para começar sua avaliação.</p>
+				<fieldset class="rating-field overall-rating">
+					<legend class="visually-hidden">Sua nota geral, obrigatória</legend>
+					<div class="star-rating overall-stars" role="radiogroup" aria-label="Nota geral obrigatória de 1 a 5 estrelas">
+						<label class="star-option"><input type="radio" name="stars" value="1" required><span aria-hidden="true">★</span><small>Péssimo</small></label>
+						<label class="star-option"><input type="radio" name="stars" value="2"><span aria-hidden="true">★</span><small>Ruim</small></label>
+						<label class="star-option"><input type="radio" name="stars" value="3"><span aria-hidden="true">★</span><small>Regular</small></label>
+						<label class="star-option"><input type="radio" name="stars" value="4"><span aria-hidden="true">★</span><small>Bom</small></label>
+						<label class="star-option"><input type="radio" name="stars" value="5"><span aria-hidden="true">★</span><small>Ótimo</small></label>
+					</div>
+				</fieldset>
+				<p class="select-hint">Sua nota é obrigatória</p>
+			</section>
+
+			<section class="journey-step" data-step="2" hidden>
+				<button class="back-button" type="button" data-back="1"><span aria-hidden="true">←</span> Voltar</button>
+				<p class="eyebrow">ETAPA 2 DE 3</p>
+				<h1 tabindex="-1">Ajude a gente a melhorar</h1>
+				<p class="step-description">Como estavam estes pontos? Suas respostas são opcionais.</p>
+
+				<div class="category-grid">
+					<fieldset class="category-card">
+						<legend>Comida</legend>
+						<div class="category-stars" role="radiogroup" aria-label="Avaliação da comida, opcional">
+							<label><input type="radio" name="foodStars" value="1"><span aria-label="1 estrela">★</span></label>
+							<label><input type="radio" name="foodStars" value="2"><span aria-label="2 estrelas">★</span></label>
+							<label><input type="radio" name="foodStars" value="3"><span aria-label="3 estrelas">★</span></label>
+							<label><input type="radio" name="foodStars" value="4"><span aria-label="4 estrelas">★</span></label>
+							<label><input type="radio" name="foodStars" value="5"><span aria-label="5 estrelas">★</span></label>
+						</div>
+					</fieldset>
+					<fieldset class="category-card">
+						<legend>Banheiros</legend>
+						<div class="category-stars" role="radiogroup" aria-label="Avaliação dos banheiros, opcional">
+							<label><input type="radio" name="bathroomStars" value="1"><span aria-label="1 estrela">★</span></label>
+							<label><input type="radio" name="bathroomStars" value="2"><span aria-label="2 estrelas">★</span></label>
+							<label><input type="radio" name="bathroomStars" value="3"><span aria-label="3 estrelas">★</span></label>
+							<label><input type="radio" name="bathroomStars" value="4"><span aria-label="4 estrelas">★</span></label>
+							<label><input type="radio" name="bathroomStars" value="5"><span aria-label="5 estrelas">★</span></label>
+						</div>
+					</fieldset>
+					<fieldset class="category-card">
+						<legend>Recepção</legend>
+						<div class="category-stars" role="radiogroup" aria-label="Avaliação da recepção, opcional">
+							<label><input type="radio" name="receptionStars" value="1"><span aria-label="1 estrela">★</span></label>
+							<label><input type="radio" name="receptionStars" value="2"><span aria-label="2 estrelas">★</span></label>
+							<label><input type="radio" name="receptionStars" value="3"><span aria-label="3 estrelas">★</span></label>
+							<label><input type="radio" name="receptionStars" value="4"><span aria-label="4 estrelas">★</span></label>
+							<label><input type="radio" name="receptionStars" value="5"><span aria-label="5 estrelas">★</span></label>
+						</div>
+					</fieldset>
+					<fieldset class="category-card">
+						<legend>Atendimento</legend>
+						<div class="category-stars" role="radiogroup" aria-label="Avaliação do atendimento, opcional">
+							<label><input type="radio" name="serviceStars" value="1"><span aria-label="1 estrela">★</span></label>
+							<label><input type="radio" name="serviceStars" value="2"><span aria-label="2 estrelas">★</span></label>
+							<label><input type="radio" name="serviceStars" value="3"><span aria-label="3 estrelas">★</span></label>
+							<label><input type="radio" name="serviceStars" value="4"><span aria-label="4 estrelas">★</span></label>
+							<label><input type="radio" name="serviceStars" value="5"><span aria-label="5 estrelas">★</span></label>
+						</div>
+					</fieldset>
+				</div>
+
+				<fieldset class="attendant-field">
+					<legend>Quem atendeu você? <span class="optional-label">Opcional</span></legend>
+					<div id="employee-list" class="employee-list" aria-live="polite">
+						<p class="muted">Carregando equipe...</p>
+					</div>
+				</fieldset>
+
+				<button class="button button-primary submit-button" type="button" data-next="3">Continuar <span aria-hidden="true">→</span></button>
+			</section>
+
+			<section class="journey-step" data-step="3" hidden>
+				<button class="back-button" type="button" data-back="2"><span aria-hidden="true">←</span> Voltar</button>
+				<p class="eyebrow">ETAPA 3 DE 3</p>
+				<h1 tabindex="-1">Quer contar mais?</h1>
+				<p class="step-description">Deixe um comentário para nossa equipe. Esta etapa é opcional.</p>
+				<label class="comment-field" for="comment">
+					<span>Seu comentário <span class="optional-label">Opcional</span></span>
+					<textarea id="comment" name="comment" maxlength="2000" rows="5" placeholder="Escreva aqui, se quiser..."></textarea>
+				</label>
+				<button class="button button-primary submit-button" type="submit">Enviar avaliação <span aria-hidden="true">→</span></button>
+				<p class="privacy-note">Obrigado por ajudar a melhorar nossa experiência.</p>
+			</section>
+
+			<section class="journey-step tip-step" data-step="4" hidden>
+				<p class="eyebrow">ETAPA 4 DE 4</p>
+				<h1 tabindex="-1">Deixe uma gorjeta para quem te atendeu</h1>
+				<div id="tip-payment" hidden>
+					<p id="tip-recipient" class="step-description"></p>
+					<div class="pix-panel">
+						<img id="pix-qr" class="pix-qr" alt="QR Code Pix da gorjeta">
+						<p class="pix-caption">Escaneie o QR Code com o app do seu banco</p>
+						<p class="pix-amount-note">Você escolhe o valor no app antes de confirmar.</p>
+					</div>
+					<label class="comment-field pix-code-field" for="pix-code">
+						<span>Ou copie o código Pix</span>
+						<textarea id="pix-code" rows="3" readonly></textarea>
+					</label>
+					<button id="copy-pix-button" class="button button-outline submit-button" type="button">Copiar Pix</button>
+					<p id="copy-message" class="form-message" role="status" aria-live="polite"></p>
+				</div>
+				<div id="tip-unavailable" hidden>
+					<p class="step-description">Como nenhum atendente foi selecionado, não temos uma chave Pix para mostrar. Sua avaliação já foi registrada. Obrigado!</p>
+				</div>
+				<button id="finish-button" class="button button-primary submit-button finish-button" type="button">Concluir <span aria-hidden="true">→</span></button>
+			</section>
+
+			<p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+		</form>
+
+		<section id="thank-you-view" class="journey-card success-view" hidden>
+			<div class="success-icon" aria-hidden="true">✓</div>
+			<p class="eyebrow">AVALIAÇÃO ENVIADA</p>
+			<h1>Obrigado pelo carinho!</h1>
+			<p class="step-description">Sua gorjeta e sua avaliação fazem diferença para a nossa equipe.</p>
+			<button id="new-review-button" class="button button-outline submit-button" type="button">Voltar ao início</button>
+		</section>
+	</main>
+</body>
+</html>

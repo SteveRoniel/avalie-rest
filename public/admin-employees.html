@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f6f7f2">
+	<title>Atendentes · Avalie</title>
+	<link rel="stylesheet" href="/styles.css">
+	<script src="/admin-employees.js" defer></script>
+</head>
+<body class="admin-page">
+	<main class="admin-shell">
+		<header class="admin-topbar">
+			<a href="/admin" class="admin-brand"><span class="brand-mark">a.</span><span>Avalie <small>CADASTRO DE ATENDENTES</small></span></a>
+			<div class="admin-topbar-actions">
+				<a class="button button-outline" href="/admin">Voltar ao dashboard</a>
+				<button id="employee-logout-button" class="button button-quiet" type="button">Sair <span aria-hidden="true">↗</span></button>
+			</div>
+		</header>
+
+		<section class="dashboard-heading">
+			<div><p class="eyebrow">EQUIPE</p><h1>Atendentes</h1><p>Cadastre e atualize as informações da equipe.</p></div>
+			<button id="new-employee-button" class="button button-primary" type="button">+ Novo atendente</button>
+		</section>
+
+		<div id="employee-cards" class="admin-employee-grid"></div>
+		<p id="employee-page-message" class="form-message" role="status"></p>
+	</main>
+
+	<dialog id="employee-dialog" class="employee-dialog">
+		<form id="employee-form" class="stack-form">
+			<div class="dialog-heading"><div><p class="eyebrow">EQUIPE</p><h2 id="dialog-title">Novo atendente</h2></div><button id="close-dialog" class="icon-button" type="button" aria-label="Fechar">×</button></div>
+			<input id="employee-id" name="id" type="hidden">
+			<label for="employee-name">Nome completo</label>
+			<input id="employee-name" name="name" maxlength="100" required>
+			<label for="employee-pix">Chave Pix <span class="muted">(CPF/CNPJ, e-mail, telefone +55 ou aleatória)</span></label>
+			<input id="employee-pix" name="pixKey" maxlength="100" placeholder="Ex.: nome@email.com" required>
+			<label for="employee-photo">Foto <span class="muted">(JPG, PNG ou WebP · até 2 MB)</span></label>
+			<input id="employee-photo" name="photoFile" type="file" accept="image/jpeg,image/png,image/webp">
+			<img id="photo-preview" class="photo-preview" alt="Prévia da foto" hidden>
+			<button class="button button-primary" type="submit">Salvar atendente <span aria-hidden="true">→</span></button>
+			<p id="employee-message" class="form-message" role="status"></p>
+		</form>
+	</dialog>
+</body>
+</html>

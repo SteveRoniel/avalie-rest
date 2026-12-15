@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f6f7f2">
+	<title>Administração · Avalie</title>
+	<link rel="stylesheet" href="/styles.css">
+	<script src="/admin.js" defer></script>
+</head>
+<body class="admin-page">
+	<main class="admin-shell">
+		<header class="admin-topbar">
+			<a href="/" class="admin-brand"><span class="brand-mark">a.</span><span>Avalie <small>PAINEL ADMINISTRATIVO</small></span></a>
+			<div class="admin-topbar-actions">
+				<a class="button button-outline admin-employee-link" href="/admin/atendentes">Gerenciar atendentes</a>
+				<button id="notification-toggle" class="notification-toggle" type="button" aria-label="Abrir notificações" aria-expanded="false" aria-controls="notification-panel" hidden>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg>
+					<span id="notification-count" class="notification-badge" hidden></span>
+				</button>
+				<button id="logout-button" class="button button-quiet" type="button" hidden>Sair <span aria-hidden="true">↗</span></button>
+			</div>
+			<section id="notification-panel" class="notification-panel" aria-label="Notificações" hidden>
+				<div class="notification-panel-heading"><h2>Notificações</h2><span id="notification-summary"></span></div>
+				<div id="notification-cards" class="notification-list"></div>
+				<p id="empty-notifications" class="empty-state" hidden>Nenhuma recorrência de notas baixas nos últimos 30 dias.</p>
+			</section>
+		</header>
+
+		<section id="login-view" class="login-card">
+			<p class="eyebrow">ACESSO RESTRITO</p>
+			<h1>Bem-vindo de volta</h1>
+			<p>Entre com suas credenciais para gerenciar avaliações e equipe.</p>
+			<form id="login-form" class="stack-form">
+				<label for="username">Usuário</label>
+				<input id="username" name="username" autocomplete="username" required>
+				<label for="password">Senha</label>
+				<input id="password" name="password" type="password" autocomplete="current-password" required>
+				<button class="button button-primary" type="submit">Entrar <span aria-hidden="true">→</span></button>
+				<p id="login-message" class="form-message" role="status"></p>
+			</form>
+		</section>
+
+		<div id="dashboard-view" hidden>
+			<section class="dashboard-heading">
+				<div><p class="eyebrow">VISÃO GERAL</p><h1>Seu atendimento, em números.</h1><p>Acompanhe a equipe e o que os clientes estão dizendo.</p></div>
+				<a class="button button-outline" href="/">Ver página pública <span aria-hidden="true">↗</span></a>
+			</section>
+
+			<section class="stats-grid" aria-label="Resumo das avaliações">
+				<article class="stat-card"><span class="stat-label">AVALIAÇÕES</span><strong id="total-reviews">0</strong><span class="stat-caption">respostas recebidas</span></article>
+				<article class="stat-card"><span class="stat-label">MÉDIA GERAL</span><strong id="average-rating">—<small> / 5</small></strong><span class="stat-caption">estrelas dos clientes</span></article>
+				<article class="stat-card"><span class="stat-label">EQUIPE</span><strong id="total-employees">0</strong><span class="stat-caption">atendentes cadastrados</span></article>
+			</section>
+
+			<section class="admin-section">
+				<div class="section-heading"><div><p class="eyebrow">VOZ DO CLIENTE</p><h2>Avaliações recentes</h2></div></div>
+				<form id="review-filters" class="review-filters">
+					<label for="filter-rating">Avaliação
+						<select id="filter-rating" name="rating">
+							<option value="all">Todas</option>
+							<option value="good">Boas (4–5 estrelas)</option>
+							<option value="bad">Ruins (1–2 estrelas)</option>
+						</select>
+					</label>
+					<label for="filter-comments">Comentários
+						<select id="filter-comments" name="comments">
+							<option value="all">Com e sem</option>
+							<option value="with">Com comentário</option>
+							<option value="without">Sem comentário</option>
+						</select>
+					</label>
+					<label for="filter-employee">Atendente
+						<select id="filter-employee" name="employeeId">
+							<option value="all">Todos</option>
+							<option value="unassigned">Sem atendente</option>
+						</select>
+					</label>
+					<label for="filter-start-date">Início (DD/MM)
+						<input id="filter-start-date" name="startDate" type="text" inputmode="numeric" placeholder="DD/MM" maxlength="5" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])">
+					</label>
+					<label for="filter-end-date">Fim (DD/MM)
+						<input id="filter-end-date" name="endDate" type="text" inputmode="numeric" placeholder="DD/MM" maxlength="5" pattern="(0[1-9]|[12][0-9]|3[01])/(0[1-9]|1[0-2])">
+					</label>
+					<label for="filter-limit">Avaliações para exibir
+						<select id="filter-limit" name="limit">
+							<option value="10" selected>Últimas 10</option>
+							<option value="20">Últimas 20</option>
+							<option value="50">Últimas 50</option>
+						</select>
+					</label>
+					<div class="filter-actions">
+						<button class="button button-primary" type="submit">Filtrar</button>
+						<button id="clear-filters" class="button button-outline" type="reset">Limpar</button>
+					</div>
+					<p class="filter-note">O intervalo considera dia e mês em qualquer ano; datas de início após o fim cruzam a virada do ano.</p>
+				</form>
+				<div class="table-wrap">
+					<table>
+						<thead><tr><th>ATENDENTE</th><th>GERAL</th><th>POR ASSUNTO</th><th>COMENTÁRIO</th><th>DATA</th><th>AÇÕES</th></tr></thead>
+						<tbody id="reviews-body"></tbody>
+					</table>
+					<p id="empty-reviews" class="empty-state" hidden>Nenhuma avaliação recebida ainda.</p>
+				</div>
+			</section>
+			<p id="dashboard-message" class="form-message" role="status"></p>
+		</div>
+	</main>
+</body>
+</html>
